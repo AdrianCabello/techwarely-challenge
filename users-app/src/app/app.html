@@ -1,0 +1,43 @@
+<main class="container">
+  <h1>Users Directory</h1>
+
+  <label class="filter-label" for="username-filter">Filter by username</label>
+  <input
+    id="username-filter"
+    type="text"
+    class="filter-input"
+    placeholder="Type a username..."
+    (input)="onUsernameFilterChange($event)"
+  />
+
+  @if (isLoading()) {
+    <p class="state-message">Loading users...</p>
+  } @else if (error()) {
+    <p class="state-message error-message">{{ error() }}</p>
+  } @else if (filteredUsers().length === 0) {
+    <p class="state-message">No users available.</p>
+  } @else {
+    <div class="table-wrapper">
+      <table aria-label="Users table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Company Name</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (user of filteredUsers(); track user.id) {
+            <tr>
+              <td>{{ user.name }}</td>
+              <td>{{ user.username }}</td>
+              <td>{{ user.email }}</td>
+              <td>{{ user.company.name }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</main>
